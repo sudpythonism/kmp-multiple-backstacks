@@ -29,7 +29,6 @@ import com.example.testapp.screens.PostDetailScreen
 import com.example.testapp.screens.Settings
 
 
-//@OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @Composable
 fun NavigationRoot(modifier: Modifier = Modifier) {
 
@@ -72,15 +71,12 @@ fun NavigationRoot(modifier: Modifier = Modifier) {
 
 
         NavDisplay(modifier = Modifier.fillMaxSize().padding(innerPadding),
-//            sceneStrategies = listOf(listDetailStrategy,),
             onBack = {
                 navigator.goBack()
             },
             entries = navigationState.toEntries(
                 entryProvider {
-                    entry<Route.Home>(
-//                        metadata = ListDetailSceneStrategy.listPane()
-                    ) {
+                    entry<Route.Home> {
                         HomeScreen(
                             onClick = {
                                 navigator.navigate(Route.PostDetail(it))
@@ -88,7 +84,6 @@ fun NavigationRoot(modifier: Modifier = Modifier) {
                             modifier = Modifier)
                     }
                     entry<Route.Favorite>(
-//                        metadata = ListDetailSceneStrategy.listPane()
                     ) {
                         FavoriteScreen(
                             onClick = {
@@ -99,9 +94,7 @@ fun NavigationRoot(modifier: Modifier = Modifier) {
                     entry<Route.Settings> {
                         Settings(modifier = Modifier)
                     }
-                    entry<Route.PostDetail>(
-//                        metadata = ListDetailSceneStrategy.detailPane()
-                    ) { route ->
+                    entry<Route.PostDetail>{ route ->
                         PostDetailScreen(post = route.post)
 
                     }
